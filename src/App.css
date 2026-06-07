@@ -1,38 +1,74 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap');
+
+:root {
+  --hw-red: #e8001c;
+  --hw-orange: #ff6b00;
+  --hw-dark: #0a0a1a;
+  --hw-card: #12122a;
+  --hw-border: #ff6b0044;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+body { background: var(--hw-dark); color: #f0f0f0; font-family: 'Rajdhani', sans-serif; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
+/* Navbar */
+.hw-navbar { background: #05050f; border-bottom: 2px solid var(--hw-red); }
+.hw-brand  { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: #fff; letter-spacing: 2px; }
+.hw-nav-link { color: #ccc !important; font-weight: 600; letter-spacing: 1px; transition: color .2s; }
+.hw-nav-link.active, .hw-nav-link:hover { color: var(--hw-orange) !important; }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
+/* Banner */
+.hw-banner { min-height: 380px; background: linear-gradient(135deg, #0a0a1a 40%, #1a0505), url('https://images.unsplash.com/photo-1619767886558-efdc259b6e09?w=1400&q=80') center/cover no-repeat; background-blend-mode: overlay; display: flex; align-items: center; }
+.hw-banner__overlay { padding: 3rem 2rem; }
+.hw-banner__title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 6vw, 5rem); color: #fff; text-shadow: 0 0 30px var(--hw-red); }
+.hw-banner__sub  { color: #ff6b00; font-size: 1.2rem; font-weight: 600; letter-spacing: 2px; }
+.hw-btn-primary  { background: var(--hw-red); border: none; color: #fff; font-weight: 700; letter-spacing: 1px; padding: .6rem 1.6rem; border-radius: 6px; }
+.hw-btn-primary:hover { background: var(--hw-orange); color: #fff; }
 
-.App-link {
-  color: #61dafb;
-}
+/* Section title */
+.hw-section-title { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--hw-orange); letter-spacing: 2px; }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
+/* Stat cards */
+.hw-stat-card { background: var(--hw-card); border: 1px solid var(--hw-border); border-radius: 12px; padding: 1.2rem .8rem; }
+.hw-stat-icon  { font-size: 2rem; margin-bottom: .4rem; }
+.hw-stat-value { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: #fff; line-height: 1; }
+.hw-stat-label { color: #aaa; font-size: .85rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+
+/* Category chip/button */
+.hw-cat-chip { display: block; text-align: center; padding: .5rem; background: var(--hw-card); border: 1px solid var(--hw-border); border-radius: 8px; color: #ddd; font-weight: 600; text-decoration: none; transition: all .2s; }
+.hw-cat-chip:hover { border-color: var(--hw-orange); color: var(--hw-orange); }
+.hw-cat-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem .5rem; background: var(--hw-card); border: 2px solid var(--hw-border); border-radius: 10px; color: #ddd; font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: .95rem; cursor: pointer; transition: all .2s; }
+.hw-cat-btn:hover, .hw-cat-btn.active { border-color: var(--hw-orange); color: var(--hw-orange); background: #1a1a2e; }
+
+/* Vehicle cards */
+.hw-card { background: var(--hw-card); border: 1px solid var(--hw-border); border-radius: 12px; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.hw-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px #e8001c33; }
+.hw-card--owned { border-color: #28a74566; }
+.hw-card__img-wrap { position: relative; }
+.hw-card__img { width: 100%; height: 160px; object-fit: cover; }
+.hw-badge { position: absolute; top: 8px; left: 8px; padding: .2rem .6rem; border-radius: 20px; font-size: .75rem; font-weight: 700; }
+.hw-badge--owned   { background: #28a745; color: #fff; }
+.hw-badge--missing { background: #e8001c; color: #fff; }
+.hw-fav-btn { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,.5); border: none; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.hw-card__body { padding: .8rem; }
+.hw-card__name { color: #fff; font-weight: 700; font-size: 1rem; margin-bottom: .4rem; }
+.hw-card__cat, .hw-card__year { color: #aaa; font-size: .8rem; }
+.hw-toggle-btn       { font-weight: 700; letter-spacing: .5px; border: none; }
+.hw-toggle-btn--add  { background: var(--hw-red); color: #fff; }
+.hw-toggle-btn--remove { background: #333; color: #ccc; }
+.hw-toggle-btn--add:hover  { background: var(--hw-orange); color: #fff; }
+
+/* Search */
+.hw-search .input-group-text { background: #1a1a2e; border-color: var(--hw-border); color: var(--hw-orange); }
+.hw-search .form-control { background: #12122a; border-color: var(--hw-border); color: #fff; }
+.hw-search .form-control:focus { background: #12122a; border-color: var(--hw-orange); color: #fff; box-shadow: none; }
+
+/* Filters */
+.hw-filter-btn { background: var(--hw-card); border: 1px solid var(--hw-border); color: #ccc; font-weight: 600; }
+.hw-filter-btn.active, .hw-filter-btn:hover { background: var(--hw-red); border-color: var(--hw-red); color: #fff; }
+
+/* Progress */
+.hw-progress-wrap { background: var(--hw-card); border-radius: 10px; padding: 1rem; }
+.hw-progress-bar  { background: linear-gradient(90deg, var(--hw-red), var(--hw-orange)); }
+
+/* Loading pulse */
+@keyframes pulse { from { opacity: .6; transform: scale(.97); } to { opacity: 1; transform: scale(1.03); } }
